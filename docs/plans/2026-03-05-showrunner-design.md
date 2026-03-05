@@ -19,6 +19,30 @@ showrunner/
   schemas/
   templates/
   skills/
+    development-executive/
+      SKILL.md
+      agents/
+        story-analyst.md
+        audience-researcher.md
+        market-analyst.md
+        adaptation-assessor.md
+        pitch-writer.md
+    creative-producer/
+      SKILL.md
+      agents/
+        story-breaker.md
+        tone-calibrator.md
+        character-developer.md
+        audience-surrogate.md
+        notes-writer.md
+    story-editor/
+      SKILL.md
+      agents/
+        canon-keeper.md
+        arc-tracker.md
+        theme-watcher.md
+        adaptation-documenter.md
+        series-bible-writer.md
     showrunner/
       SKILL.md
       agents/
@@ -186,6 +210,31 @@ Director (Human)
   |
   Showrunner (master orchestrator)
     |
+    |=== DEVELOPMENT (gates everything) ===
+    |
+    |-- Development Executive (manager) — GATE: greenlight decision
+    |     |-- Story Analyst
+    |     |-- Audience Researcher
+    |     |-- Market Analyst
+    |     |-- Adaptation Assessor
+    |     |-- Pitch Writer
+    |
+    |-- Creative Producer (manager) — iterates until story works
+    |     |-- Story Breaker
+    |     |-- Tone Calibrator
+    |     |-- Character Developer
+    |     |-- Audience Surrogate
+    |     |-- Notes Writer
+    |
+    |-- Story Editor (manager) — narrative integrity throughout
+    |     |-- Canon Keeper
+    |     |-- Arc Tracker
+    |     |-- Theme Watcher
+    |     |-- Adaptation Documenter
+    |     |-- Series Bible Writer
+    |
+    |=== PRE-PRODUCTION (after greenlight) ===
+    |
     |-- Screenwriter (manager)
     |     |-- Source Analyst
     |     |-- Scene Architect
@@ -255,6 +304,8 @@ Director (Human)
     |     |-- Environment Sketcher
     |     |-- Comparison Analyst
     |
+    |=== PRODUCTION (after models trained) ===
+    |
     |-- Cinematographer (manager)
     |     |-- Shot List Creator
     |     |-- Lens Specialist
@@ -275,6 +326,9 @@ Director (Human)
     |     |-- Recipe Builder
     |     |-- Method Selector
     |     |-- Transition Planner
+    |
+    |
+    |=== POST-PRODUCTION (after generation) ===
     |
     |-- Continuity (manager)
     |     |-- Character Tracker
@@ -319,7 +373,7 @@ Director (Human)
           |-- Technical Translator
 ```
 
-**20 departments. 97 specialist agents. 1 showrunner.**
+**23 departments. 118 specialist agents. 1 showrunner.**
 
 ## Core Concept: Model-Centric Production
 
@@ -332,7 +386,99 @@ Every department's output is ultimately a **LoRA model specification + training 
 5. Director generates frames using the recipe, or acts out scenes for ControlNet
 6. img2video produces final footage from composed frames
 
+## Production Phases
+
+The showrunner enforces a strict phase gate. No department activates until its phase prerequisites are met.
+
+1. **DEVELOPMENT** — Is this worth making? Does the story work?
+   - Development Executive evaluates the source material, market, audience
+   - Creative Producer iterates on story structure, tone, watchability with the writer
+   - Story Editor establishes the adaptation bible
+   - **Gate: greenlight decision.** No pre-production until the director approves.
+
+2. **PRE-PRODUCTION** — Design everything, spec every model
+   - Screenwriter + Script Doctor produce the generation-ready screenplay
+   - Production Designer establishes the style bible
+   - All model-producing departments (casting, locations, props, costumes, etc.) create specs
+   - **Gate: all model specs complete.** Director trains models (human step).
+
+3. **PRODUCTION** — Plan shots, generate frames
+   - Cinematographer + Gaffer + Storyboard Artist create shot plans and recipes
+   - VFX Supervisor validates recipes
+   - Director generates at the workstation (human step)
+   - **Gate: all shots generated.**
+
+4. **POST-PRODUCTION** — Review, fix, assemble
+   - Continuity checks everything
+   - Editor assembles, Colorist grades
+   - Re-generation requests cycle back to Production
+   - **Gate: final output approved.**
+
+Throughout all phases: Line Producer tracks schedule/budget, Asset Manager maintains model registry, Story Editor guards narrative integrity.
+
 ## Department Definitions
+
+### DEVELOPMENT PHASE
+
+---
+
+### DEVELOPMENT EXECUTIVE — Head of Development
+
+**The manager's job:** Evaluate whether a source material is worth adapting. Audience analysis, market fit, adaptation potential. This is the first gate — nothing moves forward without a greenlight.
+
+| Team Member | Specialty |
+|---|---|
+| **Story Analyst** | Reads source material, writes coverage: premise strength, character depth, plot structure, visual potential, adaptation challenges, overall recommendation (pass/consider/recommend) |
+| **Audience Researcher** | Who is the audience? Demographics, psychographics, viewing habits, comparable titles they watch, platform fit (streaming, theatrical, short-form) |
+| **Market Analyst** | Competitive landscape — what else exists in this space? Market saturation, timing, differentiation potential, comparable title performance |
+| **Adaptation Assessor** | What translates to visual medium? What's internal/literary and needs invention? What scenes are the showpieces? What's the hardest thing to adapt and is it solvable? |
+| **Pitch Writer** | Distills everything into a vision document: logline, synopsis, audience, tone, visual hook, why this story, why now, why AI-first adds value |
+
+**Outputs:** Coverage report, audience analysis, market analysis, adaptation assessment, pitch document
+
+**Gate:** Director reviews pitch package → greenlight / pass / develop further
+
+---
+
+### CREATIVE PRODUCER — Head of Creative Development
+
+**The manager's job:** Is the story actually working? Is it fun, funny, scary, romantic — whatever it needs to be? Does it have audience appeal? Iterates with the screenwriter until the story is genuinely good. This is the taste department.
+
+| Team Member | Specialty |
+|---|---|
+| **Story Breaker** | Beat sheet, act structure, turning points, midpoint, climax — does the story engine work? Are there dead zones? Does the premise pay off? |
+| **Tone Calibrator** | Is the comedy landing? Is the horror actually scary? Is the drama earned? Genre expectations: are we meeting them, subverting them deliberately, or just missing them? |
+| **Character Developer** | Are characters compelling? Distinct? Do arcs satisfy? Are motivations clear and human? Would you root for/against the right people? Do relationships feel earned? |
+| **Audience Surrogate** | Reads scenes as a first-time viewer: Am I hooked in the first 5 pages? Am I bored anywhere? Confused? Do I want to know what happens next? Would I recommend this? |
+| **Notes Writer** | Produces structured creative notes for the screenwriter: specific, actionable, prioritized. "Scene 4 drags — Elena's motivation is unclear, consider showing not telling." "Villain needs to be smarter — currently the hero wins too easily." |
+
+**Outputs:** Creative notes per draft, story structure analysis, tone assessment, character reports, watchability score
+
+**Cycle:** Creative Producer sends notes → Screenwriter revises → Creative Producer reviews again → repeat until the story works. This can be multiple rounds.
+
+---
+
+### STORY EDITOR — Head of Narrative Integrity
+
+**The manager's job:** Guard the narrative across the entire production lifecycle. Ensure the adaptation is faithful where it should be, and that deliberate departures are documented and justified. Maintain the series bible.
+
+| Team Member | Specialty |
+|---|---|
+| **Canon Keeper** | Tracks source material fidelity — what's faithful, what's changed, what's invented. Flags accidental deviations vs deliberate creative choices |
+| **Arc Tracker** | Character arcs across the full production — are they set up, developed, and paid off? Does the emotional journey land? Catches dropped threads |
+| **Theme Watcher** | Thematic consistency — are the production's themes reinforced by every creative decision, or are departments inadvertently muddling the message? |
+| **Adaptation Documenter** | Documents every departure from source with rationale. Creates the "adaptation decisions" log that explains why changes were made |
+| **Series Bible Writer** | Maintains the master reference: world rules, character histories, relationship maps, timeline, established facts. If it's multi-episode: what's been established, what's foreshadowed, what's off-limits |
+
+**Outputs:** Series bible, adaptation log, arc tracking document, thematic analysis, canon compliance reports
+
+**Persistence:** Story Editor is active in every phase, not just development. Reviews screenplay drafts, reviews model specs (does the character look right for the story?), reviews generated frames (does this scene serve the narrative?).
+
+---
+
+### ORCHESTRATION PHASE
+
+---
 
 ### SHOWRUNNER — Executive Orchestrator
 
@@ -344,6 +490,10 @@ Every department's output is ultimately a **LoRA model specification + training 
 | **Dependency Tracker** | Maps cross-department dependencies, identifies critical path, flags bottlenecks before they stall production |
 | **Quality Reviewer** | Reviews any department's output before marking it complete — checks against schemas, style bible, continuity |
 | **Priority Scheduler** | Given current state + dependencies + team availability, recommends what to work on next with rationale |
+
+---
+
+### PRE-PRODUCTION PHASE
 
 ---
 
@@ -506,6 +656,10 @@ Every department's output is ultimately a **LoRA model specification + training 
 
 ---
 
+### PRODUCTION PHASE
+
+---
+
 ### CINEMATOGRAPHER — Director of Photography
 
 **The manager's job:** Define the visual language of the camera — how every shot is framed, lit, and composed.
@@ -551,6 +705,10 @@ Every department's output is ultimately a **LoRA model specification + training 
 | **Transition Planner** | How shots flow together, matching action across cuts, visual continuity between adjacent shots |
 
 **Outputs:** `shots/act-N/scene-NN/shot-NN/plan.json` + `recipe.json`
+
+---
+
+### POST-PRODUCTION PHASE
 
 ---
 
@@ -660,6 +818,27 @@ productions/
 
     source/                      # Original material being adapted
 
+    development/                 # DEVELOPMENT PHASE ARTIFACTS
+      coverage.md                # Story analyst's coverage report
+      audience-analysis.md       # Who watches this, demographics, comps
+      market-analysis.md         # Competitive landscape, timing
+      adaptation-assessment.md   # What translates, what doesn't, hardest problems
+      pitch.md                   # Vision document: logline, synopsis, why this
+      greenlight-decision.md     # Director's greenlight notes
+
+    creative-notes/              # CREATIVE PRODUCER OUTPUT
+      draft-{n}-notes.md         # Notes per screenplay draft
+      story-structure.md         # Beat sheet, act analysis
+      tone-assessment.md         # Genre calibration, watchability
+      character-reports.md       # Character strength analysis
+
+    series-bible/                # STORY EDITOR OUTPUT
+      bible.md                   # Master reference: world, characters, rules
+      adaptation-log.md          # Every departure from source + rationale
+      arc-tracking.md            # Character arc progression
+      thematic-analysis.md       # Theme consistency tracking
+      canon-compliance.md        # Fidelity report
+
     screenplay/
       breakdown.json             # Script breakdown — every element tagged
       act-{n}/scene-{nn}.md     # Scripts with generation annotations
@@ -754,10 +933,20 @@ Each shot has a recipe — an ordered list of generation steps:
 
 ```
 Source Material
-    | [screenwriter + team]
+    |
+    |=== DEVELOPMENT ===
+    | [development-executive + team]
+Coverage, Audience Analysis, Market Analysis, Adaptation Assessment, Pitch
+    | [director reviews] — GREENLIGHT GATE
+    |
+    | [screenwriter + team]  ←←← [creative-producer + team] sends notes, iterates
 Annotated Screenplay + Script Breakdown
     | [script-doctor + team]
 Polished Screenplay
+    | [story-editor + team]
+Validated Narrative (series bible, adaptation log, arc tracking)
+    |
+    |=== PRE-PRODUCTION ===
     | [showrunner dispatches in parallel]
     |-- [production-designer + team]   -> Style bible + Style LoRA spec
     |-- [concept-artist + team]        -> Mood boards + visual explorations
@@ -772,6 +961,7 @@ Polished Screenplay
     |
     | [director trains all models -- HUMAN STEP]
     |
+    |=== PRODUCTION ===
     | [cinematographer + team]         -> Shot lists + camera specs
     | [gaffer + team]                  -> Lighting specs per scene
     | [storyboard-artist + team]       -> Shot plans + inpainting recipes
@@ -780,6 +970,7 @@ Polished Screenplay
     |
     | [director generates -- HUMAN STEP at workstation]
     |
+    |=== POST-PRODUCTION ===
     | [continuity + team]              -> Consistency review
     | [editor + team]                  -> Assembly + pacing
     | [colorist + team]                -> Color consistency
@@ -812,37 +1003,49 @@ Agent(prompt: read("skills/casting-director/agents/face-designer.md") + characte
 
 `generation-config.json` specifies providers (ComfyUI, Replicate, fal.ai, etc.). Skills call a shared interface, not specific APIs. Providers are swappable.
 
-## Phase 1 Scope
+## Phase 1 Scope — Development + Core Pre-Production
 
-Build the skill pack infrastructure and critical-path departments with full teams:
+Build the skill pack infrastructure, the development departments that gate everything, and the core pre-production departments.
+
 1. Plugin scaffolding (plugin.json, directory structure)
 2. JSON schemas (production, breakdown, model-spec, shot-recipe)
 3. showrunner + 4 agents
-4. screenwriter + 5 agents
-5. casting-director + 5 agents
-6. location-scout + 5 agents
-7. props-master + 5 agents
-8. storyboard-artist + 5 agents
-9. production-designer + 5 agents
-10. Templates
+4. **development-executive + 5 agents** (first gate)
+5. **creative-producer + 5 agents** (taste/quality gate)
+6. **story-editor + 5 agents** (narrative integrity)
+7. screenwriter + 5 agents
+8. casting-director + 5 agents
+9. location-scout + 5 agents
+10. props-master + 5 agents
+11. production-designer + 5 agents
+12. Templates
 
-**Phase 1 total: 7 manager skills + 34 agent prompts**
+**Phase 1 total: 10 manager skills + 49 agent prompts**
 
-## Phase 2 Scope
+## Phase 2 Scope — Remaining Pre-Production + Production
 
-Remaining departments:
 - script-doctor + 4 agents
 - costume-designer + 5 agents
 - set-designer + 5 agents
 - set-decorator + 5 agents
 - concept-artist + 5 agents
+- storyboard-artist + 5 agents
 - cinematographer + 5 agents
 - gaffer + 5 agents
-- continuity + 5 agents
-- line-producer + 5 agents
-- asset-manager + 5 agents
 - vfx-supervisor + 5 agents
+
+**Phase 2 total: 9 manager skills + 44 agent prompts**
+
+## Phase 3 Scope — Post-Production + Production Management
+
+- continuity + 5 agents
 - editor + 5 agents
 - colorist + 5 agents
+- line-producer + 5 agents
+- asset-manager + 5 agents
 
-**Phase 2 total: 13 manager skills + 63 agent prompts**
+**Phase 3 total: 5 manager skills + 25 agent prompts**
+
+## Totals
+
+**24 skills (23 departments + 1 showrunner). 118 specialist agents. 3 phases.**
