@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model Specification",
+  "description": "Specification for training a LoRA model. Used by casting-director, location-scout, props-master, costume-designer, production-designer.",
+  "type": "object",
+  "required": ["name", "type", "description", "promptBible"],
+  "properties": {
+    "name": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["character", "location", "prop", "costume", "style"]
+    },
+    "description": { "type": "string", "description": "Detailed visual description — what the model should produce" },
+    "triggerWord": { "type": "string", "description": "Trigger token for this LoRA, e.g. 'elena_char' or 'tavern_loc'" },
+    "promptBible": {
+      "type": "object",
+      "required": ["base"],
+      "properties": {
+        "base": { "type": "string", "description": "Core prompt that always applies" },
+        "variants": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Named prompt variants: 'angry', 'night', 'close-up', etc."
+        },
+        "negativePrompt": { "type": "string" }
+      }
+    },
+    "trainingSpec": {
+      "type": "object",
+      "properties": {
+        "baseModel": { "type": "string", "description": "e.g. 'SDXL', 'SD1.5', 'Flux'" },
+        "targetImageCount": { "type": "integer" },
+        "captionStyle": { "type": "string" },
+        "resolution": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "referenceImages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "description": { "type": "string" },
+          "angle": { "type": "string" },
+          "purpose": { "type": "string", "enum": ["reference", "training", "validation"] }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "generating", "passed", "failed"] },
+        "testPrompts": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

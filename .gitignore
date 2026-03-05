@@ -1,0 +1,10 @@
+.DS_Store
+*.pyc
+__pycache__/
+node_modules/
+productions/*/models/*/lora/
+productions/*/models/*/training-data/
+productions/*/dailies/
+productions/*/output/
+productions/*/shots/*/layers/
+productions/*/shots/*/video/

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shot Recipe",
+  "description": "Ordered generation steps to produce one shot. Created by storyboard-artist, validated by vfx-supervisor.",
+  "type": "object",
+  "required": ["shot", "method", "layers"],
+  "properties": {
+    "shot": { "type": "string", "description": "Shot path: act-1/scene-03/shot-07" },
+    "method": {
+      "type": "string",
+      "enum": ["composite", "puppeting", "direct"]
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "type", "prompt"],
+        "properties": {
+          "step": { "type": "integer" },
+          "type": { "type": "string", "enum": ["base", "inpaint", "refine"] },
+          "model": { "type": "string" },
+          "mask": { "type": "string" },
+          "prompt": { "type": "string" },
+          "negativePrompt": { "type": "string" },
+          "params": {
+            "type": "object",
+            "properties": {
+              "width": { "type": "integer" },
+              "height": { "type": "integer" },
+              "cfg": { "type": "number" },
+              "denoise": { "type": "number" },
+              "sampler": { "type": "string" },
+              "steps": { "type": "integer" },
+              "seed": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "puppeting": {
+      "type": "object",
+      "properties": {
+        "referenceVideo": { "type": "string" },
+        "characterModel": { "type": "string" },
+        "controlnetMode": { "type": "string", "enum": ["openpose", "depth", "canny", "mediapipe"] },
+        "strength": { "type": "number" }
+      }
+    },
+    "finalStep": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["img2video", "none"] },
+        "startFrame": { "type": "string" },
+        "duration": { "type": "number" },
+        "motionPrompt": { "type": "string" },
+        "motionStrength": { "type": "number" }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "properties": {
+        "framing": { "type": "string" },
+        "cameraAngle": { "type": "string" },
+        "cameraMovement": { "type": "string" },
+        "depthOfField": { "type": "string" },
+        "lighting": { "type": "string" }
+      }
+    }
+  }
+}

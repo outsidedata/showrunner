@@ -1,0 +1,23 @@
+{
+  "title": "Untitled Production",
+  "status": "intake",
+  "source": "source/text.md",
+  "creativeBrief": "creative-brief.json",
+  "phases": {
+    "intake": { "status": "pending" },
+    "development": { "status": "pending" },
+    "screenplay": { "status": "pending" },
+    "characters": { "status": "pending" },
+    "locations": { "status": "pending" },
+    "props": { "status": "pending" },
+    "costumes": { "status": "pending" },
+    "style": { "status": "pending" },
+    "storyboard": { "status": "pending" },
+    "generation": { "status": "pending" },
+    "delivery": { "status": "pending" }
+  },
+  "characters": {},
+  "locations": {},
+  "props": {},
+  "scenes": []
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creative Brief",
+  "description": "The seed document produced by the Intake Director. Every department reads this before starting work.",
+  "type": "object",
+  "required": ["project", "creativeVision", "priorities", "technical"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["title", "format", "source"],
+      "properties": {
+        "title": { "type": "string", "description": "Working title" },
+        "format": { "type": "string", "enum": ["feature", "series", "short"] },
+        "targetRuntime": { "type": "string", "description": "e.g. '90 min', '8x45min', '15 min'" },
+        "source": { "type": "string", "description": "Path to source material relative to production root" },
+        "sourceType": { "type": "string", "enum": ["novel", "short-story", "play", "script", "original", "other"] }
+      }
+    },
+    "creativeVision": {
+      "type": "object",
+      "required": ["logline", "tone", "genre"],
+      "properties": {
+        "logline": { "type": "string", "description": "One sentence — what is this?" },
+        "styleReferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "aspects"],
+            "properties": {
+              "title": { "type": "string" },
+              "aspects": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "What to borrow: 'color palette', 'lighting', 'composition', 'atmosphere', 'production design', 'camera work'"
+              },
+              "referenceImages": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Paths to reference images from this source"
+              },
+              "notes": { "type": "string", "description": "What specifically about this reference inspires you" }
+            }
+          }
+        },
+        "antiReferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "reason"],
+            "properties": {
+              "title": { "type": "string" },
+              "reason": { "type": "string", "description": "What to avoid and why" }
+            }
+          }
+        },
+        "tone": { "type": "string", "description": "Emotional register: 'melancholic, meditative, with sudden violence'" },
+        "genre": { "type": "string" },
+        "targetAudience": { "type": "string" }
+      }
+    },
+    "priorities": {
+      "type": "object",
+      "properties": {
+        "ranked": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Creative priorities in order: 'visual atmosphere', 'source fidelity', 'character depth', etc."
+        },
+        "nonNegotiables": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Things that must not change: 'Keep the book ending', 'Main character must feel weathered'"
+        },
+        "userExcitement": {
+          "type": "string",
+          "description": "The scene or element the user is most excited about — this gets priority attention"
+        }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "properties": {
+        "compute": { "type": "string", "description": "e.g. 'local RTX 4090', 'cloud A100', 'replicate API'" },
+        "baseModel": { "type": "string", "description": "e.g. 'SDXL', 'SD1.5', 'Flux'" },
+        "targetResolution": { "type": "string", "description": "e.g. '1920x1080', '2560x1440'" },
+        "budget": { "type": "string", "description": "API spend tolerance: 'minimal', 'moderate', 'unlimited'" },
+        "timeline": { "type": "string", "description": "Urgency: 'no rush', 'weeks', 'days'" }
+      }
+    }
+  }
+}

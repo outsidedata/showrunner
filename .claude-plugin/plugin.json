@@ -1,0 +1,8 @@
+{
+  "name": "showrunner",
+  "description": "AI-first film production pipeline: every film role reimagined for LoRA models, layered inpainting, and img2video generation",
+  "version": "0.1.0",
+  "author": { "name": "Bill" },
+  "license": "MIT",
+  "keywords": ["film", "production", "lora", "text2image", "img2video", "controlnet", "inpainting", "showrunner"]
+}

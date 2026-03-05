@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Script Breakdown",
+  "description": "Structured extraction of every visual element from the screenplay. Input for all model-producing departments.",
+  "type": "object",
+  "required": ["title", "scenes"],
+  "properties": {
+    "title": { "type": "string" },
+    "totalScenes": { "type": "integer" },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "scenes"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string", "description": "Physical appearance, age, distinguishing features" },
+          "role": { "type": "string", "enum": ["lead", "supporting", "featured", "background"] },
+          "scenes": { "type": "array", "items": { "type": "string" } },
+          "costumeChanges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scene": { "type": "string" },
+                "description": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "scenes"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "timeOfDay": { "type": "array", "items": { "type": "string" } },
+          "scenes": { "type": "array", "items": { "type": "string" } },
+          "subLocations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "scenes"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "significance": { "type": "string", "enum": ["hero", "featured", "background"] },
+          "scenes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "location", "characters", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "location": { "type": "string" },
+          "timeOfDay": { "type": "string" },
+          "characters": { "type": "array", "items": { "type": "string" } },
+          "props": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string" },
+          "mood": { "type": "string" },
+          "estimatedShots": { "type": "integer" }
+        }
+      }
+    }
+  }
+}

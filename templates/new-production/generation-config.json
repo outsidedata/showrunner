@@ -1,0 +1,28 @@
+{
+  "text2image": {
+    "provider": "comfyui",
+    "endpoint": "http://localhost:8188",
+    "defaultModel": "SDXL",
+    "defaultParams": {
+      "width": 1920,
+      "height": 1080,
+      "cfg": 7,
+      "steps": 30,
+      "sampler": "euler_ancestral"
+    }
+  },
+  "img2video": {
+    "provider": "replicate",
+    "model": "stability-ai/stable-video-diffusion",
+    "defaultParams": {
+      "fps": 24,
+      "motionBucketId": 127
+    }
+  },
+  "controlnet": {
+    "provider": "comfyui",
+    "endpoint": "http://localhost:8188",
+    "defaultMode": "openpose",
+    "defaultStrength": 0.8
+  }
+}

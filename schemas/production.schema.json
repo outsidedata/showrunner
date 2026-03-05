@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Production State",
+  "description": "Master state file for an AI film production. The showrunner reads this to know where everything stands.",
+  "type": "object",
+  "required": ["title", "status", "source", "phases"],
+  "properties": {
+    "title": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["intake", "development", "pre-production", "production", "post-production", "delivery", "complete"]
+    },
+    "source": { "type": "string", "description": "Path to source material" },
+    "creativeBrief": { "type": "string", "description": "Path to creative-brief.json" },
+    "phases": {
+      "type": "object",
+      "properties": {
+        "intake": { "$ref": "#/$defs/phaseStatus" },
+        "development": { "$ref": "#/$defs/phaseStatus" },
+        "screenplay": { "$ref": "#/$defs/phaseStatus" },
+        "characters": { "$ref": "#/$defs/phaseStatus" },
+        "locations": { "$ref": "#/$defs/phaseStatus" },
+        "props": { "$ref": "#/$defs/phaseStatus" },
+        "costumes": { "$ref": "#/$defs/phaseStatus" },
+        "style": { "$ref": "#/$defs/phaseStatus" },
+        "storyboard": { "$ref": "#/$defs/phaseStatus" },
+        "generation": { "$ref": "#/$defs/phaseStatus" },
+        "delivery": { "$ref": "#/$defs/phaseStatus" }
+      }
+    },
+    "characters": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/elementRef" }
+    },
+    "locations": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/elementRef" }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/elementRef" }
+    },
+    "scenes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sceneRef" }
+    }
+  },
+  "$defs": {
+    "phaseStatus": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "in-progress", "review", "complete"] },
+        "completed": { "type": "integer" },
+        "total": { "type": "integer" },
+        "notes": { "type": "string" }
+      }
+    },
+    "elementRef": {
+      "type": "object",
+      "required": ["path", "status"],
+      "properties": {
+        "path": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["identified", "spec-written", "training-data-curated", "model-trained", "validated"]
+        },
+        "firstAppearance": { "type": "string" }
+      }
+    },
+    "sceneRef": {
+      "type": "object",
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["outlined", "drafted", "revised", "final", "storyboarded", "shot", "complete"]
+        },
+        "characters": { "type": "array", "items": { "type": "string" } },
+        "locations": { "type": "array", "items": { "type": "string" } },
+        "props": { "type": "array", "items": { "type": "string" } },
+        "shotCount": { "type": "integer" }
+      }
+    }
+  }
+}
