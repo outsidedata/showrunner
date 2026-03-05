@@ -19,6 +19,14 @@ showrunner/
   schemas/
   templates/
   skills/
+    intake-director/
+      SKILL.md
+      agents/
+        vision-interviewer.md
+        style-decoder.md
+        constraint-mapper.md
+        brief-compiler.md
+        reference-organizer.md
     development-executive/
       SKILL.md
       agents/
@@ -201,6 +209,14 @@ showrunner/
         style-translator.md
         reference-matcher.md
         technical-translator.md
+    production-packager/
+      SKILL.md
+      agents/
+        scene-bundler.md
+        model-manifest-builder.md
+        reference-sheet-compiler.md
+        execution-sequencer.md
+        continuity-sheet-builder.md
 ```
 
 ## Orchestration Hierarchy
@@ -209,6 +225,15 @@ showrunner/
 Director (Human)
   |
   Showrunner (master orchestrator)
+    |
+    |=== INTAKE (new project) ===
+    |
+    |-- Intake Director (manager) — captures creative vision
+    |     |-- Vision Interviewer
+    |     |-- Style Decoder
+    |     |-- Constraint Mapper
+    |     |-- Brief Compiler
+    |     |-- Reference Organizer
     |
     |=== DEVELOPMENT (gates everything) ===
     |
@@ -366,14 +391,23 @@ Director (Human)
     |     |-- Scene Flow Analyst
     |
     |-- Colorist (manager)
-          |-- Look Developer
-          |-- Consistency Checker
-          |-- Style Translator
-          |-- Reference Matcher
-          |-- Technical Translator
+    |     |-- Look Developer
+    |     |-- Consistency Checker
+    |     |-- Style Translator
+    |     |-- Reference Matcher
+    |     |-- Technical Translator
+    |
+    |=== DELIVERY ===
+    |
+    |-- Production Packager (manager) — bundles everything for the director
+          |-- Scene Bundler
+          |-- Model Manifest Builder
+          |-- Reference Sheet Compiler
+          |-- Execution Sequencer
+          |-- Continuity Sheet Builder
 ```
 
-**23 departments. 118 specialist agents. 1 showrunner.**
+**25 departments. 128 specialist agents. 1 showrunner.**
 
 ## Core Concept: Model-Centric Production
 
@@ -389,6 +423,12 @@ Every department's output is ultimately a **LoRA model specification + training 
 ## Production Phases
 
 The showrunner enforces a strict phase gate. No department activates until its phase prerequisites are met.
+
+0. **INTAKE** — What does the user want?
+   - Intake Director runs the creative interview
+   - Captures source material, style references, priorities, constraints
+   - Produces `creative-brief.json` — the seed document everyone reads
+   - **Gate: creative brief complete.** Everything downstream references this.
 
 1. **DEVELOPMENT** — Is this worth making? Does the story work?
    - Development Executive evaluates the source material, market, audience
@@ -414,9 +454,83 @@ The showrunner enforces a strict phase gate. No department activates until its p
    - Re-generation requests cycle back to Production
    - **Gate: final output approved.**
 
+5. **DELIVERY** — Package everything for the director
+   - Production Packager bundles per-scene execution packages
+   - Model manifest, reference sheets, continuity checklists
+   - **Gate: director's package approved.** Ready for workstation execution.
+
 Throughout all phases: Line Producer tracks schedule/budget, Asset Manager maintains model registry, Story Editor guards narrative integrity.
 
 ## Department Definitions
+
+### INTAKE PHASE
+
+---
+
+### INTAKE DIRECTOR — Head of Project Onboarding
+
+**The manager's job:** When a new project starts, run a structured creative interview to capture the user's complete vision. Produce the creative brief that every department reads as their first input. This is the seed that grows the entire production.
+
+**Triggers:** Showrunner detects no `production.json` → dispatches Intake Director.
+
+| Team Member | Specialty |
+|---|---|
+| **Vision Interviewer** | Runs the Q&A — asks focused questions one at a time about what the user wants to make, what they care about, what excites them. Adapts follow-up questions based on answers. Draws out the vision the user might not have fully articulated yet. |
+| **Style Decoder** | Interprets style references: "I want it to look like Blade Runner" → extracts the specific visual qualities (amber haze, massive architecture, neon-lit rain, lonely wide shots). If user provides reference images, analyzes them for color palette, lighting, composition, texture. Handles compound references: "Blade Runner lighting + Wes Anderson composition" |
+| **Constraint Mapper** | Captures technical reality: available compute, API budget, timeline, format (feature/series/short), target resolution, base model preferences. Translates "I have a 4090" into what's actually feasible. |
+| **Brief Compiler** | Assembles all interview answers + decoded style references + constraints into the structured `creative-brief.json`. Ensures nothing was missed, flags ambiguities for follow-up |
+| **Reference Organizer** | Organizes all reference material the user provided: style images into `references/style/`, source text into `source/`, any character references into `references/characters/`. Creates an indexed reference library that departments can browse |
+
+**Outputs:** `creative-brief.json` + organized reference library
+
+**The Creative Brief:**
+
+```json
+{
+  "project": {
+    "title": "Working Title",
+    "format": "feature | series | short",
+    "targetRuntime": "90 min | 8x45min | 15 min",
+    "source": "source/book.md"
+  },
+  "creativeVision": {
+    "logline": "One sentence — what is this?",
+    "styleReferences": [
+      {
+        "title": "Blade Runner 2049",
+        "aspects": ["color palette", "lighting", "atmosphere", "scale"],
+        "referenceImages": ["references/style/br2049-01.jpg"],
+        "notes": "The amber haze, the loneliness, the massive architecture"
+      }
+    ],
+    "antiReferences": [
+      {
+        "title": "Marvel movies",
+        "reason": "Too bright, too quippy, too CGI-plastic"
+      }
+    ],
+    "tone": "melancholic, meditative, with sudden violence",
+    "genre": "sci-fi noir",
+    "targetAudience": "Adult fans of thoughtful sci-fi"
+  },
+  "priorities": {
+    "ranked": ["visual atmosphere", "source fidelity", "character depth"],
+    "nonNegotiables": ["Keep the book's ending", "Main character must feel weathered, not young"],
+    "userExcitement": "The tavern confrontation scene — that's the scene I can't wait to see"
+  },
+  "technical": {
+    "compute": "local RTX 4090 + replicate API",
+    "baseModel": "SDXL",
+    "targetResolution": "1920x1080",
+    "budget": "moderate API spend OK",
+    "timeline": "no rush, quality over speed"
+  }
+}
+```
+
+**Every department reads this before starting any work.** The style references inform the Production Designer. The priorities inform the Creative Producer. The non-negotiables inform the Story Editor. The technical constraints inform the Line Producer.
+
+---
 
 ### DEVELOPMENT PHASE
 
@@ -808,15 +922,69 @@ Throughout all phases: Line Producer tracks schedule/budget, Asset Manager maint
 
 ---
 
+### DELIVERY PHASE
+
+---
+
+### PRODUCTION PACKAGER — Head of Delivery
+
+**The manager's job:** Take everything all departments have produced and package it for the director at the workstation. The output isn't scattered files — it's organized execution packages. Per-scene bundles with everything needed to generate that scene, plus a master manifest.
+
+Think of this as building the binder the director opens when they sit down to work. They shouldn't have to hunt through 15 directories. Open Scene 3's package → everything is there.
+
+| Team Member | Specialty |
+|---|---|
+| **Scene Bundler** | Creates per-scene execution packages: bundles the script, storyboard, all relevant model references, all shot recipes, continuity notes, and lighting specs for one scene into a single organized package |
+| **Model Manifest Builder** | Creates the master model checklist: which LoRA models are needed for which scenes, in what order to load them, trigger words, quality ratings, file paths. The director's model loading guide |
+| **Reference Sheet Compiler** | Compiles visual reference sheets per scene: character headshots + location references + prop references + style references on one page, so the director can visually QC generated frames against the specs |
+| **Execution Sequencer** | Determines optimal generation order across the entire production: which scenes share models (batch them), which are independent (parallelize), which depend on other scenes (sequence them). Minimizes model loading overhead |
+| **Continuity Sheet Builder** | Per-scene continuity checklists: "Elena's hair is down, scar visible, wearing the blue cloak, map is rolled up when she enters but unrolled by shot 4." The frame-by-frame QC guide |
+
+**Outputs:** Scene execution packages + model manifest + reference sheets + generation sequence + continuity checklists
+
+**The Scene Package Format:**
+
+```
+director-package/
+  manifest.json                    # Master: all scenes, all models, generation order
+  model-manifest.json              # Every model needed, trigger words, file paths
+
+  scene-packages/
+    act-1-scene-03/
+      README.md                    # Scene summary, what to generate, in what order
+      script.md                    # The scene script
+      storyboard/                  # All shot storyboards
+      reference-sheet.png          # Compiled visual reference (characters + location + props)
+      continuity-checklist.md      # What to check between shots
+      shots/
+        shot-01/
+          recipe.json              # Complete generation recipe
+          masks/                   # All inpainting masks
+          reference-frames/        # Storyboard frames for visual QC
+        shot-02/
+          ...
+      models-needed.json           # Just the models for this scene
+```
+
+**For an AI Director (future):** This package format is designed so that an automated pipeline could eventually read `manifest.json` and execute the entire production programmatically — loading models, running ComfyUI workflows, sequencing generations. The human director is the near-term user, but the package format is machine-readable by design.
+
+---
+
 ## Data Model
 
 ```
 productions/
   {title}/
     production.json              # Master state — the nerve center
+    creative-brief.json          # THE SEED — user's vision, style refs, priorities
     generation-config.json       # API endpoints, compute config
 
     source/                      # Original material being adapted
+    references/                  # INTAKE PHASE — user-provided reference material
+      style/                     # Style reference images ("make it look like X")
+      characters/                # Character reference images (if any)
+      misc/                      # Any other reference material
+      index.json                 # Organized reference catalog
 
     development/                 # DEVELOPMENT PHASE ARTIFACTS
       coverage.md                # Story analyst's coverage report
@@ -876,6 +1044,19 @@ productions/
 
     dailies/                     # Review copies by session
     output/                      # Final assembled footage
+
+    director-package/            # THE DELIVERABLE — production packager output
+      manifest.json              # Master execution plan
+      model-manifest.json        # Every model, trigger word, file path
+      scene-packages/            # Per-scene bundles with everything needed
+        act-{n}-scene-{nn}/
+          README.md              # Scene summary + generation instructions
+          script.md              # Scene script
+          storyboard/            # Shot storyboards
+          reference-sheet.png    # Compiled visual references
+          continuity-checklist.md
+          shots/                 # Per-shot recipes + masks
+          models-needed.json     # Models for this scene only
 ```
 
 ## The Recipe System
@@ -932,7 +1113,11 @@ Each shot has a recipe — an ordered list of generation steps:
 ## Production Flow
 
 ```
-Source Material
+User arrives with: source text + "make it look like X" + reference images
+    |
+    |=== INTAKE ===
+    | [intake-director + team]
+Creative Brief + Organized Reference Library
     |
     |=== DEVELOPMENT ===
     | [development-executive + team]
@@ -975,8 +1160,16 @@ Validated Narrative (series bible, adaptation log, arc tracking)
     | [editor + team]                  -> Assembly + pacing
     | [colorist + team]                -> Color consistency
     |
-    | [line-producer + team]           -> Tracking throughout
-    | [asset-manager + team]           -> Model registry throughout
+    |=== DELIVERY ===
+    | [production-packager + team]     -> Director's Package
+Per-scene execution bundles + model manifest + reference sheets
+    |
+    | [director executes from package -- HUMAN STEP at workstation]
+    |
+    |=== THROUGHOUT ALL PHASES ===
+    | [line-producer + team]           -> Schedule + budget tracking
+    | [asset-manager + team]           -> Model registry
+    | [story-editor + team]            -> Narrative integrity
 ```
 
 ## The Showrunner's Job
@@ -1003,24 +1196,25 @@ Agent(prompt: read("skills/casting-director/agents/face-designer.md") + characte
 
 `generation-config.json` specifies providers (ComfyUI, Replicate, fal.ai, etc.). Skills call a shared interface, not specific APIs. Providers are swappable.
 
-## Phase 1 Scope — Development + Core Pre-Production
+## Phase 1 Scope — Intake + Development + Core Pre-Production
 
-Build the skill pack infrastructure, the development departments that gate everything, and the core pre-production departments.
+Build the skill pack infrastructure, the intake system, the development departments that gate everything, and the core pre-production departments.
 
 1. Plugin scaffolding (plugin.json, directory structure)
-2. JSON schemas (production, breakdown, model-spec, shot-recipe)
+2. JSON schemas (production, breakdown, model-spec, shot-recipe, creative-brief)
 3. showrunner + 4 agents
-4. **development-executive + 5 agents** (first gate)
-5. **creative-producer + 5 agents** (taste/quality gate)
-6. **story-editor + 5 agents** (narrative integrity)
-7. screenwriter + 5 agents
-8. casting-director + 5 agents
-9. location-scout + 5 agents
-10. props-master + 5 agents
-11. production-designer + 5 agents
-12. Templates
+4. **intake-director + 5 agents** (the seed)
+5. **development-executive + 5 agents** (first gate)
+6. **creative-producer + 5 agents** (taste/quality gate)
+7. **story-editor + 5 agents** (narrative integrity)
+8. screenwriter + 5 agents
+9. casting-director + 5 agents
+10. location-scout + 5 agents
+11. props-master + 5 agents
+12. production-designer + 5 agents
+13. Templates
 
-**Phase 1 total: 10 manager skills + 49 agent prompts**
+**Phase 1 total: 11 manager skills + 54 agent prompts**
 
 ## Phase 2 Scope — Remaining Pre-Production + Production
 
@@ -1036,16 +1230,17 @@ Build the skill pack infrastructure, the development departments that gate every
 
 **Phase 2 total: 9 manager skills + 44 agent prompts**
 
-## Phase 3 Scope — Post-Production + Production Management
+## Phase 3 Scope — Post-Production + Delivery
 
 - continuity + 5 agents
 - editor + 5 agents
 - colorist + 5 agents
 - line-producer + 5 agents
 - asset-manager + 5 agents
+- **production-packager + 5 agents** (the deliverable)
 
-**Phase 3 total: 5 manager skills + 25 agent prompts**
+**Phase 3 total: 6 manager skills + 30 agent prompts**
 
 ## Totals
 
-**24 skills (23 departments + 1 showrunner). 118 specialist agents. 3 phases.**
+**26 skills (25 departments + 1 showrunner). 128 specialist agents. 3 implementation phases. 6 production phases (Intake → Development → Pre-Production → Production → Post-Production → Delivery).**
