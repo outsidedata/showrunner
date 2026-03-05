@@ -17,6 +17,9 @@
           "description": { "type": "string", "description": "Physical appearance, age, distinguishing features" },
           "role": { "type": "string", "enum": ["lead", "supporting", "featured", "background"] },
           "scenes": { "type": "array", "items": { "type": "string" } },
+          "triggerWord": { "type": "string", "description": "LoRA trigger word for this character's trained model" },
+          "modelPath": { "type": "string", "description": "Path to the LoRA model spec (e.g. models/characters/name/spec.json)" },
+          "promptFragment": { "type": "string", "description": "Short generation-ready description for use in image prompts" },
           "costumeChanges": {
             "type": "array",
             "items": {
@@ -40,7 +43,10 @@
           "description": { "type": "string" },
           "timeOfDay": { "type": "array", "items": { "type": "string" } },
           "scenes": { "type": "array", "items": { "type": "string" } },
-          "subLocations": { "type": "array", "items": { "type": "string" } }
+          "subLocations": { "type": "array", "items": { "type": "string" } },
+          "triggerWord": { "type": "string", "description": "LoRA trigger word for this location's trained model" },
+          "modelPath": { "type": "string", "description": "Path to the LoRA model spec (e.g. models/locations/name/spec.json)" },
+          "promptFragment": { "type": "string", "description": "Short generation-ready description for use in image prompts" }
         }
       }
     },
@@ -53,7 +59,11 @@
           "name": { "type": "string" },
           "description": { "type": "string" },
           "significance": { "type": "string", "enum": ["hero", "featured", "background"] },
-          "scenes": { "type": "array", "items": { "type": "string" } }
+          "scenes": { "type": "array", "items": { "type": "string" } },
+          "triggerWord": { "type": "string", "description": "LoRA trigger word for this prop's trained model" },
+          "modelPath": { "type": "string", "description": "Path to the LoRA model spec (e.g. models/props/name/spec.json)" },
+          "inpaintingNotes": { "type": "string", "description": "Notes for inpainting this prop into scenes (mask strategy, scale, placement)" },
+          "promptFragment": { "type": "string", "description": "Short generation-ready description for use in image prompts" }
         }
       }
     },

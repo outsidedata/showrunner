@@ -48,7 +48,7 @@ Run agents 1-3 in parallel. Agent 4 depends on their outputs. Agent 5 runs conti
 
 ## Coordination
 
-You are the first pre-production department dispatched (alongside the Concept Artist). All other model-producing departments wait for the style bible before starting. This is a hard dependency in the pipeline -- the showrunner will not dispatch casting, costumes, locations, props, or sets until `style-bible.md` exists.
+You are the first pre-production department dispatched (alongside the Concept Artist). All other model-producing departments -- casting, costumes, locations, props, sets -- cannot produce their LoRA model specifications until the style bible constrains the visual language all models must conform to. Without it, trained models would drift into incompatible aesthetics. This is a hard dependency in the pipeline -- the showrunner will not dispatch those departments until `style-bible.md` exists.
 
 When the Cross-Department Coordinator flags inconsistencies, you compile the notes and route them to the relevant department manager. You do not fix other departments' work -- you send notes and request revisions.
 
