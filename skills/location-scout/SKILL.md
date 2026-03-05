@@ -1,6 +1,8 @@
 ---
 name: location-scout
 description: "Use when designing locations and settings for an AI production, creating location LoRA model specifications, splitting locations into sub-locations, or writing environment prompt bibles"
+metadata:
+  version: "0.1.0"
 ---
 
 # Location Scout -- Head of Locations

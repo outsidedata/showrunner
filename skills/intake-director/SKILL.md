@@ -1,6 +1,8 @@
 ---
 name: intake-director
 description: "Use when starting a new AI film production to capture the user's creative vision, style references, and technical constraints through a structured interview that produces the creative brief"
+metadata:
+  version: "0.1.0"
 ---
 
 # Intake Director

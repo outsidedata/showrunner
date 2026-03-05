@@ -1,6 +1,8 @@
 ---
 name: development-executive
 description: "Use when evaluating whether source material is worth adapting, analyzing audience and market fit, assessing adaptation potential, or producing the greenlight pitch package"
+metadata:
+  version: "0.1.0"
 ---
 
 # Development Executive — Head of Development

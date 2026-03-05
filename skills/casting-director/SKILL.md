@@ -1,6 +1,8 @@
 ---
 name: casting-director
 description: "Use when designing characters for an AI production, creating character LoRA model specifications, writing character prompt bibles, or curating character reference datasets for model training"
+metadata:
+  version: "0.1.0"
 ---
 
 # Casting Director — Head of Character Department

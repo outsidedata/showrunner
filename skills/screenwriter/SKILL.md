@@ -1,6 +1,8 @@
 ---
 name: screenwriter
 description: "Use when adapting source material into a structured screenplay with generation-oriented visual annotations, creating the script breakdown, or revising scenes based on creative producer notes"
+metadata:
+  version: "0.1.0"
 ---
 
 # Screenwriter -- Head Writer

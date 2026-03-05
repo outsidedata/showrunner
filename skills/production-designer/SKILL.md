@@ -1,6 +1,8 @@
 ---
 name: production-designer
 description: "Use when establishing the overall visual style of a production, creating the master style LoRA specification, defining the aesthetic bible, or reviewing other departments' output for style consistency"
+metadata:
+  version: "0.1.0"
 ---
 
 # Production Designer -- Head of Visual Style

@@ -1,6 +1,8 @@
 ---
 name: props-master
 description: "Use when designing significant props for an AI production, deciding which props need LoRA models, finding prop inspiration, or writing prop prompt bibles optimized for inpainting"
+metadata:
+  version: "0.1.0"
 ---
 
 # Props Master — Head of Props

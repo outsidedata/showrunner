@@ -1,6 +1,8 @@
 ---
 name: story-editor
 description: "Use when checking narrative consistency, tracking character arcs, maintaining source material fidelity, updating the series bible, or documenting adaptation decisions across any production phase"
+metadata:
+  version: "0.1.0"
 ---
 
 # Story Editor — Head of Narrative Integrity

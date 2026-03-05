@@ -1,0 +1,32 @@
+{
+  "name": "showrunner",
+  "owner": {
+    "name": "outsidedata",
+    "url": "https://outsidedata.nl"
+  },
+  "metadata": {
+    "description": "AI-first film production pipeline: every film role reimagined for LoRA models, layered inpainting, and img2video generation",
+    "version": "0.1.0",
+    "repository": "https://github.com/outsidedata/showrunner"
+  },
+  "plugins": [
+    {
+      "name": "showrunner",
+      "description": "10 AI film production skills with 49 specialist agents: intake, development, screenwriting, casting, locations, props, production design, story editing, and orchestration — built for LoRA-based generation pipelines",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/showrunner",
+        "./skills/intake-director",
+        "./skills/development-executive",
+        "./skills/creative-producer",
+        "./skills/story-editor",
+        "./skills/screenwriter",
+        "./skills/casting-director",
+        "./skills/location-scout",
+        "./skills/production-designer",
+        "./skills/props-master"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 ---
 name: creative-producer
 description: "Use when evaluating whether a screenplay draft is working — is it fun, funny, scary, watchable, compelling? Produces creative notes and iterates with the screenwriter until the story is genuinely good"
+metadata:
+  version: "0.1.0"
 ---
 
 # Creative Producer — Head of Creative Development

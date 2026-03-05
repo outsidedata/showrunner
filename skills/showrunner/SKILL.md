@@ -1,6 +1,8 @@
 ---
 name: showrunner
 description: "Use when managing an AI film production, checking production status, deciding what to work on next, or dispatching production department agents. The foundation skill for the showrunner skill pack."
+metadata:
+  version: "0.1.0"
 ---
 
 # Showrunner — Executive Orchestrator
