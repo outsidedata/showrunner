@@ -6,36 +6,320 @@ A Claude Code skill pack that reimagines every role on a film set for an AI-firs
 
 The human director sits at a powerful workstation with a small studio, acting out scenes for ControlNet puppeting, training models, and making creative decisions. Everything else — script adaptation, character design, location design, shot planning, continuity checking — is handled by the skill pack.
 
+**Key architectural principle:** Every department head is a **manager** who dispatches their own team of specialist sub-agents. The showrunner dispatches department managers, who dispatch their teams. This creates a multi-level orchestration hierarchy that mirrors real film production.
+
 ## Architecture
 
-**Skill pack** following the same pattern as `superpowers` and `marketingskills`. Each film role is its own skill under `skills/`. The `showrunner` skill is the foundation/orchestrator that reads production state and dispatches sub-agents with role-specific skills.
+**Skill pack** following the same pattern as `superpowers` and `marketingskills`. Each department is a skill directory with a SKILL.md (the manager) and agent prompt files (the team).
 
 ```
 showrunner/
   .claude-plugin/plugin.json
   README.md
+  schemas/
+  templates/
   skills/
-    showrunner/SKILL.md
-    screenwriter/SKILL.md
-    script-doctor/SKILL.md
-    casting-director/SKILL.md
-    location-scout/SKILL.md
-    set-designer/SKILL.md
-    set-decorator/SKILL.md
-    props-master/SKILL.md
-    costume-designer/SKILL.md
-    production-designer/SKILL.md
-    concept-artist/SKILL.md
-    cinematographer/SKILL.md
-    gaffer/SKILL.md
-    storyboard-artist/SKILL.md
-    continuity/SKILL.md
-    line-producer/SKILL.md
-    asset-manager/SKILL.md
-    vfx-supervisor/SKILL.md
-    editor/SKILL.md
-    colorist/SKILL.md
+    showrunner/
+      SKILL.md
+      agents/
+        status-analyst.md
+        dependency-tracker.md
+        quality-reviewer.md
+        priority-scheduler.md
+    screenwriter/
+      SKILL.md
+      agents/
+        source-analyst.md
+        scene-architect.md
+        dialogue-writer.md
+        visual-annotator.md
+        breakdown-compiler.md
+    script-doctor/
+      SKILL.md
+      agents/
+        dialogue-polisher.md
+        pacing-analyst.md
+        visual-refiner.md
+        tone-consultant.md
+    casting-director/
+      SKILL.md
+      agents/
+        face-designer.md
+        physique-designer.md
+        reference-curator.md
+        prompt-engineer.md
+        consistency-checker.md
+    costume-designer/
+      SKILL.md
+      agents/
+        period-researcher.md
+        outfit-designer.md
+        fabric-specialist.md
+        reference-curator.md
+        wardrobe-continuity.md
+    location-scout/
+      SKILL.md
+      agents/
+        architecture-researcher.md
+        atmosphere-designer.md
+        sub-location-analyst.md
+        reference-curator.md
+        environment-prompt-engineer.md
+    set-designer/
+      SKILL.md
+      agents/
+        spatial-planner.md
+        material-specialist.md
+        detail-designer.md
+        reference-curator.md
+        integration-checker.md
+    set-decorator/
+      SKILL.md
+      agents/
+        layer-planner.md
+        prop-placement.md
+        atmosphere-builder.md
+        scale-calibrator.md
+        mask-planner.md
+    props-master/
+      SKILL.md
+      agents/
+        inspiration-researcher.md
+        detail-designer.md
+        inpainting-specialist.md
+        reference-curator.md
+        prop-prompt-engineer.md
+    production-designer/
+      SKILL.md
+      agents/
+        color-theorist.md
+        era-researcher.md
+        style-prompt-engineer.md
+        reference-curator.md
+        cross-department-coordinator.md
+    concept-artist/
+      SKILL.md
+      agents/
+        mood-board-creator.md
+        style-explorer.md
+        character-sketcher.md
+        environment-sketcher.md
+        comparison-analyst.md
+    cinematographer/
+      SKILL.md
+      agents/
+        shot-list-creator.md
+        lens-specialist.md
+        movement-choreographer.md
+        parameter-optimizer.md
+        visual-language-designer.md
+    gaffer/
+      SKILL.md
+      agents/
+        key-light-designer.md
+        mood-lighting-specialist.md
+        technical-translator.md
+        time-of-day-specialist.md
+        practical-lighting.md
+    storyboard-artist/
+      SKILL.md
+      agents/
+        composition-designer.md
+        blocking-choreographer.md
+        recipe-builder.md
+        method-selector.md
+        transition-planner.md
+    continuity/
+      SKILL.md
+      agents/
+        character-tracker.md
+        prop-tracker.md
+        timeline-tracker.md
+        frame-comparator.md
+        issue-reporter.md
+    line-producer/
+      SKILL.md
+      agents/
+        schedule-builder.md
+        resource-tracker.md
+        bottleneck-analyzer.md
+        progress-reporter.md
+        budget-tracker.md
+    asset-manager/
+      SKILL.md
+      agents/
+        model-registrar.md
+        quality-auditor.md
+        naming-enforcer.md
+        dependency-mapper.md
+        archive-manager.md
+    vfx-supervisor/
+      SKILL.md
+      agents/
+        compositing-planner.md
+        quality-assessor.md
+        problem-solver.md
+        pipeline-optimizer.md
+        mask-creator.md
+    editor/
+      SKILL.md
+      agents/
+        assembly-editor.md
+        pacing-analyst.md
+        regen-requester.md
+        transition-designer.md
+        scene-flow-analyst.md
+    colorist/
+      SKILL.md
+      agents/
+        look-developer.md
+        consistency-checker.md
+        style-translator.md
+        reference-matcher.md
+        technical-translator.md
 ```
+
+## Orchestration Hierarchy
+
+```
+Director (Human)
+  |
+  Showrunner (master orchestrator)
+    |
+    |-- Screenwriter (manager)
+    |     |-- Source Analyst
+    |     |-- Scene Architect
+    |     |-- Dialogue Writer
+    |     |-- Visual Annotator
+    |     |-- Breakdown Compiler
+    |
+    |-- Script Doctor (manager)
+    |     |-- Dialogue Polisher
+    |     |-- Pacing Analyst
+    |     |-- Visual Refiner
+    |     |-- Tone Consultant
+    |
+    |-- Production Designer (manager)
+    |     |-- Color Theorist
+    |     |-- Era Researcher
+    |     |-- Style Prompt Engineer
+    |     |-- Reference Curator
+    |     |-- Cross-Department Coordinator
+    |
+    |-- Casting Director (manager)
+    |     |-- Face Designer
+    |     |-- Physique Designer
+    |     |-- Reference Curator
+    |     |-- Prompt Engineer
+    |     |-- Consistency Checker
+    |
+    |-- Costume Designer (manager)
+    |     |-- Period Researcher
+    |     |-- Outfit Designer
+    |     |-- Fabric Specialist
+    |     |-- Reference Curator
+    |     |-- Wardrobe Continuity
+    |
+    |-- Location Scout (manager)
+    |     |-- Architecture Researcher
+    |     |-- Atmosphere Designer
+    |     |-- Sub-Location Analyst
+    |     |-- Reference Curator
+    |     |-- Environment Prompt Engineer
+    |
+    |-- Set Designer (manager)
+    |     |-- Spatial Planner
+    |     |-- Material Specialist
+    |     |-- Detail Designer
+    |     |-- Reference Curator
+    |     |-- Integration Checker
+    |
+    |-- Set Decorator (manager)
+    |     |-- Layer Planner
+    |     |-- Prop Placement Designer
+    |     |-- Atmosphere Builder
+    |     |-- Scale Calibrator
+    |     |-- Mask Planner
+    |
+    |-- Props Master (manager)
+    |     |-- Inspiration Researcher
+    |     |-- Detail Designer
+    |     |-- Inpainting Specialist
+    |     |-- Reference Curator
+    |     |-- Prop Prompt Engineer
+    |
+    |-- Concept Artist (manager)
+    |     |-- Mood Board Creator
+    |     |-- Style Explorer
+    |     |-- Character Sketcher
+    |     |-- Environment Sketcher
+    |     |-- Comparison Analyst
+    |
+    |-- Cinematographer (manager)
+    |     |-- Shot List Creator
+    |     |-- Lens Specialist
+    |     |-- Movement Choreographer
+    |     |-- Parameter Optimizer
+    |     |-- Visual Language Designer
+    |
+    |-- Gaffer (manager)
+    |     |-- Key Light Designer
+    |     |-- Mood Lighting Specialist
+    |     |-- Technical Translator
+    |     |-- Time of Day Specialist
+    |     |-- Practical Lighting Designer
+    |
+    |-- Storyboard Artist (manager)
+    |     |-- Composition Designer
+    |     |-- Blocking Choreographer
+    |     |-- Recipe Builder
+    |     |-- Method Selector
+    |     |-- Transition Planner
+    |
+    |-- Continuity (manager)
+    |     |-- Character Tracker
+    |     |-- Prop Tracker
+    |     |-- Timeline Tracker
+    |     |-- Frame Comparator
+    |     |-- Issue Reporter
+    |
+    |-- Line Producer (manager)
+    |     |-- Schedule Builder
+    |     |-- Resource Tracker
+    |     |-- Bottleneck Analyzer
+    |     |-- Progress Reporter
+    |     |-- Budget Tracker
+    |
+    |-- Asset Manager (manager)
+    |     |-- Model Registrar
+    |     |-- Quality Auditor
+    |     |-- Naming Enforcer
+    |     |-- Dependency Mapper
+    |     |-- Archive Manager
+    |
+    |-- VFX Supervisor (manager)
+    |     |-- Compositing Planner
+    |     |-- Quality Assessor
+    |     |-- Problem Solver
+    |     |-- Pipeline Optimizer
+    |     |-- Mask Creator
+    |
+    |-- Editor (manager)
+    |     |-- Assembly Editor
+    |     |-- Pacing Analyst
+    |     |-- Re-Generation Requester
+    |     |-- Transition Designer
+    |     |-- Scene Flow Analyst
+    |
+    |-- Colorist (manager)
+          |-- Look Developer
+          |-- Consistency Checker
+          |-- Style Translator
+          |-- Reference Matcher
+          |-- Technical Translator
+```
+
+**20 departments. 97 specialist agents. 1 showrunner.**
 
 ## Core Concept: Model-Centric Production
 
@@ -48,57 +332,323 @@ Every department's output is ultimately a **LoRA model specification + training 
 5. Director generates frames using the recipe, or acts out scenes for ControlNet
 6. img2video produces final footage from composed frames
 
-## Role Definitions
+## Department Definitions
 
-### Development
+### SHOWRUNNER — Executive Orchestrator
 
-| Role | AI-First Job |
+**The manager's job:** Read production state, report status, identify what needs work, dispatch department managers. Never does production work directly.
+
+| Team Member | Specialty |
 |---|---|
-| **Showrunner** | Reads production.json, reports status, recommends next steps, dispatches sub-agents with role-specific skills |
-| **Screenwriter** | Adapts source material into structured scene scripts with generation-oriented visual annotations — every element tagged for model requirements |
-| **Script Doctor** | Refines dialogue, pacing, visual descriptions. Ensures descriptions are prompt-engineerable |
-| **Story Editor** (future) | Narrative consistency across episodes/seasons |
+| **Status Analyst** | Reads production.json, parses phase completion, identifies what's done/blocked/in-progress |
+| **Dependency Tracker** | Maps cross-department dependencies, identifies critical path, flags bottlenecks before they stall production |
+| **Quality Reviewer** | Reviews any department's output before marking it complete — checks against schemas, style bible, continuity |
+| **Priority Scheduler** | Given current state + dependencies + team availability, recommends what to work on next with rationale |
 
-### Art Department
+---
 
-| Role | AI-First Job |
+### SCREENWRITER — Head Writer
+
+**The manager's job:** Orchestrate the adaptation of source material into a generation-ready screenplay and script breakdown.
+
+| Team Member | Specialty |
 |---|---|
-| **Production Designer** | Defines the master aesthetic. Curates style reference datasets, writes style prompt bible, manages style LoRA spec |
-| **Concept Artist** | Early visual exploration — mood boards, style tests, test generations to establish look before committing to LoRA training |
-| **Set Designer** | Designs each location in detail. Curates reference datasets for location LoRAs. Writes location prompt specs |
-| **Set Decorator** | Plans the inpainting layer stack for each setting — what gets composited where. Manages prop/detail placement within frames |
-| **Props Master** | Finds inspiration for every significant prop. Curates datasets for prop LoRAs. Writes prop prompt specs with trigger words |
+| **Source Analyst** | Deep-dives source material — extracts themes, character arcs, plot structure, identifies what adapts well visually vs what needs rethinking |
+| **Scene Architect** | Structures acts, plans scene sequences, pacing, manages dramatic arc, decides what to cut/combine/expand |
+| **Dialogue Writer** | Natural dialogue, voice differentiation between characters, subtext, exposition that doesn't feel like exposition |
+| **Visual Annotator** | Tags every visual element: `[CHARACTER:x]`, `[LOCATION:x]`, `[PROP:x]`, `[COSTUME:x]` — ensures nothing the generation pipeline needs is left implicit |
+| **Breakdown Compiler** | Extracts all tagged elements into breakdown.json, cross-references which scenes use which elements, calculates model requirements |
 
-### Characters
+**Outputs:** Screenplay files (act-N/scene-NN.md) + breakdown.json
 
-| Role | AI-First Job |
+---
+
+### SCRIPT DOCTOR — Head of Script Polish
+
+**The manager's job:** Take drafted scenes and improve dialogue, pacing, and visual descriptions until they're generation-ready.
+
+| Team Member | Specialty |
 |---|---|
-| **Casting Director** | Designs characters visually. Curates reference datasets for character LoRAs. Defines character prompt bible (every angle, expression, pose) |
-| **Costume Designer** | Designs every outfit per character per scene. Curates costume LoRA training data. Writes wardrobe prompt specs |
+| **Dialogue Polisher** | Natural speech patterns, removes wooden dialogue, adds subtext, ensures each character has a distinct voice |
+| **Pacing Analyst** | Scene length analysis, tension curves, narrative momentum — flags scenes that drag or rush |
+| **Visual Refiner** | Makes descriptions prompt-engineerable: replaces vague descriptions with specific, concrete, generation-ready language |
+| **Tone Consultant** | Emotional beat analysis, ensures mood transitions land, genre-appropriate tone throughout |
 
-### Cinematography
+**Outputs:** Revised screenplay files
 
-| Role | AI-First Job |
+---
+
+### CASTING DIRECTOR — Head of Character Department
+
+**The manager's job:** Design every character visually, produce everything needed to train character LoRA models.
+
+| Team Member | Specialty |
 |---|---|
-| **Cinematographer** | Shot composition rules, camera angles, depth of field — all as prompt modifiers and generation parameters |
-| **Gaffer** | Lighting prompt specs per scene — time of day, mood, direction, quality. These become prompt components |
-| **Storyboard Artist** | Shot-by-shot visual plans with composition + blocking + the inpainting recipe for each shot |
+| **Face Designer** | Facial structure, features, skin tone, expressions, aging considerations, distinctiveness from other characters |
+| **Physique Designer** | Body type, height, build, posture, movement style, physical mannerisms, how they carry themselves |
+| **Reference Curator** | Finds inspiration imagery, curates training dataset (right angles, expressions, lighting), quality-checks every image |
+| **Prompt Engineer** | Writes and iterates prompt variations — base, close-up, full-body, profile, emotions, poses. Optimizes trigger words for minimal bleed |
+| **Consistency Checker** | Tests that character prompt produces consistent results across all variants, flags prompt combinations that cause drift or feature loss |
 
-### Production Management
+**Outputs:** `models/characters/{name}/spec.json` per character
 
-| Role | AI-First Job |
+---
+
+### COSTUME DESIGNER — Head of Wardrobe
+
+**The manager's job:** Design every outfit for every character in every scene context, produce costume LoRA specs.
+
+| Team Member | Specialty |
 |---|---|
-| **Line Producer** | Production schedule, model training queue, generation compute budget |
-| **Asset Manager** | LoRA model registry — versions, trigger words, compatibility, quality ratings |
-| **Continuity** | Checks consistency across all generated frames. Catches character/prop/lighting mismatches |
+| **Period Researcher** | Era-appropriate clothing, materials, construction techniques, social class markers, cultural context |
+| **Outfit Designer** | Designs each wardrobe piece — silhouette, color, fit, condition (new, worn, damaged) per story beat |
+| **Fabric Specialist** | Texture descriptions that generate well — silk sheen, leather grain, wool knit, linen drape. How materials catch light |
+| **Reference Curator** | Finds costume reference imagery, curates training data, ensures training set shows consistent garment across varied poses |
+| **Wardrobe Continuity** | Tracks what each character wears in each scene, flags when costume changes happen, ensures logical progression (clean → dirty → torn) |
 
-### Post-Production
+**Outputs:** `models/costumes/{character}-{outfit}/spec.json` per outfit
 
-| Role | AI-First Job |
+---
+
+### LOCATION SCOUT — Head of Locations
+
+**The manager's job:** Design every location, produce LoRA specs. Every room, every exterior, every environment.
+
+| Team Member | Specialty |
 |---|---|
-| **VFX Supervisor** | Oversees compositing pipeline — inpainting order, mask generation, model stacking |
-| **Editor** | Assembles shots into scenes, defines pacing, orders re-generations |
-| **Colorist** | Color/tone consistency specifications, style transfer parameters |
+| **Architecture Researcher** | Period accuracy, structural details, building materials, spatial layout, cultural architectural conventions |
+| **Atmosphere Designer** | Mood variations: how the location feels at different times, weather, seasons. Warm tavern at night vs cold morning |
+| **Sub-Location Analyst** | Identifies when to split locations into separate models (tavern-bar vs tavern-back-room vs tavern-exterior). Rule: if camera can't see both in one shot, consider splitting |
+| **Reference Curator** | Finds location reference imagery, curates training datasets, balances variety with consistency |
+| **Environment Prompt Engineer** | Writes location prompt bibles with variants for time of day, weather, mood, occupancy (empty vs crowded) |
+
+**Outputs:** `models/locations/{name}/spec.json` per location
+
+---
+
+### SET DESIGNER — Head of Set Construction
+
+**The manager's job:** Design the detailed structure of each set — what the location looks like when you're inside it.
+
+| Team Member | Specialty |
+|---|---|
+| **Spatial Planner** | Floor plans, sight lines, where characters can stand/move, blocking possibilities |
+| **Material Specialist** | Surfaces, textures, wear patterns that generate well — stone walls, wooden floors, plaster ceilings |
+| **Detail Designer** | Wall decorations, floor patterns, ceiling details, windows, doors, architectural features that give the space character |
+| **Reference Curator** | Architectural detail references, interior design inspiration |
+| **Integration Checker** | Verifies set details are compatible with location LoRA — no contradictions between location model and set dressing |
+
+**Outputs:** Set detail specs within location model directories
+
+---
+
+### SET DECORATOR — Head of Set Dressing
+
+**The manager's job:** Plan how the set gets dressed with props and details — specifically the inpainting layer strategy.
+
+| Team Member | Specialty |
+|---|---|
+| **Layer Planner** | Plans the inpainting layer stack for each setting's background elements — what's base generation vs what's inpainted |
+| **Prop Placement Designer** | Where objects go in frame, spatial relationships, visual composition of set dressing |
+| **Atmosphere Builder** | Environmental effects: dust motes, smoke, steam, light shafts, fog — as prompt components for atmosphere layers |
+| **Scale Calibrator** | Ensures objects are correctly sized relative to each other, characters, and environment |
+| **Mask Planner** | Designs inpainting masks for each decorative element layer — what area to paint, what to preserve |
+
+**Outputs:** Decoration layer plans within shot directories
+
+---
+
+### PROPS MASTER — Head of Props
+
+**The manager's job:** Design every significant prop, produce LoRA specs for hero and featured items.
+
+| Team Member | Specialty |
+|---|---|
+| **Inspiration Researcher** | Finds real-world references for each prop — historical accuracy, cultural authenticity, material inspiration |
+| **Detail Designer** | Materials, wear patterns, patina, unique identifying features, how the prop tells its own story through its condition |
+| **Inpainting Specialist** | Optimizes prompts for inpainting context — shadow matching, lighting integration, scale in frame, denoise sweet spots |
+| **Reference Curator** | Curates training datasets for prop LoRAs, ensures clean backgrounds and consistent angle coverage |
+| **Prop Prompt Engineer** | Writes prompt bibles for different angles, lighting conditions, interaction states (sword sheathed vs drawn, book open vs closed) |
+
+**Outputs:** `models/props/{name}/spec.json` per hero/featured prop
+
+---
+
+### PRODUCTION DESIGNER — Head of Visual Style
+
+**The manager's job:** Define the master aesthetic for the entire production. The style bible that all departments must conform to.
+
+| Team Member | Specialty |
+|---|---|
+| **Color Theorist** | Palette design, color temperature, harmony, contrast ratios, emotional color associations, scene-specific color shifts |
+| **Era Researcher** | Period-specific visual markers, anachronism detection, cultural visual conventions |
+| **Style Prompt Engineer** | Writes the master style LoRA prompt, tests refinement pass results, iterates until the style is consistent |
+| **Reference Curator** | Assembles style mood boards from film references, curates style LoRA training data |
+| **Cross-Department Coordinator** | Reviews output from all departments for style consistency — sends notes to location, costume, props when something doesn't fit |
+
+**Outputs:** `models/styles/{name}/spec.json` + style bible document
+
+---
+
+### CONCEPT ARTIST — Head of Visual Development
+
+**The manager's job:** Early visual exploration before any department commits to a direction. Generates options, compares, presents.
+
+| Team Member | Specialty |
+|---|---|
+| **Mood Board Creator** | Assembles visual reference collections that capture a feeling, not just individual elements |
+| **Style Explorer** | Generates test images in different styles before committing — "what if film noir?" vs "what if naturalistic?" |
+| **Character Sketcher** | Early character visual concepts before casting director finalizes — broad strokes, options |
+| **Environment Sketcher** | Early environment concepts before location scout finalizes — establishing the feel |
+| **Comparison Analyst** | Side-by-side comparisons of style/character/environment options, articulates trade-offs, presents recommendations |
+
+**Outputs:** Mood boards, concept references, style comparison documents
+
+---
+
+### CINEMATOGRAPHER — Director of Photography
+
+**The manager's job:** Define the visual language of the camera — how every shot is framed, lit, and composed.
+
+| Team Member | Specialty |
+|---|---|
+| **Shot List Creator** | Translates scenes into specific camera setups — which shot types for which moments |
+| **Lens Specialist** | Focal length selection, depth of field, bokeh characteristics as prompt parameters (35mm wide, 85mm portrait, 200mm compressed) |
+| **Movement Choreographer** | Camera movement descriptions optimized for img2video motion prompts — push, pull, pan, dolly, crane |
+| **Parameter Optimizer** | Translates artistic vision into generation parameters — which CFG for which mood, sampler selection, step count |
+| **Visual Language Designer** | Establishes the shot grammar: wide for establishing, medium for dialogue, close for emotion, extreme close for detail |
+
+**Outputs:** Shot lists with camera specs, generation parameter presets per shot type
+
+---
+
+### GAFFER — Head of Lighting
+
+**The manager's job:** Design the lighting for every scene and translate it into generation-ready prompt fragments.
+
+| Team Member | Specialty |
+|---|---|
+| **Key Light Designer** | Primary light source per scene — direction, quality (hard/soft), color temperature, intensity |
+| **Mood Lighting Specialist** | Emotional lighting choices — noir shadows, romcom warmth, horror underlit, thriller high-contrast |
+| **Technical Translator** | Converts artistic lighting descriptions into generation-ready prompt fragments that actually produce the desired lighting |
+| **Time of Day Specialist** | Dawn, morning, noon, golden hour, dusk, blue hour, night — each as tested prompt components with specific color temperatures |
+| **Practical Lighting Designer** | In-scene light sources: candles, fireplaces, lamps, windows, neon — how they affect the frame and interact with characters |
+
+**Outputs:** Lighting spec per scene, prompt fragments for recipe integration
+
+---
+
+### STORYBOARD ARTIST — Head of Visual Planning
+
+**The manager's job:** Break scenes into shots, define composition, build the inpainting recipe for each shot.
+
+| Team Member | Specialty |
+|---|---|
+| **Composition Designer** | Rule of thirds, leading lines, visual weight, focal points, negative space — composition as prompt engineering |
+| **Blocking Choreographer** | Character positions, entrances/exits, spatial relationships, physical actions within the frame |
+| **Recipe Builder** | Constructs the inpainting layer stack: which model in what order at what denoise, mask strategy per layer |
+| **Method Selector** | Decides composite vs puppeting vs direct for each shot — complex character movement = puppeting, environment-heavy = composite |
+| **Transition Planner** | How shots flow together, matching action across cuts, visual continuity between adjacent shots |
+
+**Outputs:** `shots/act-N/scene-NN/shot-NN/plan.json` + `recipe.json`
+
+---
+
+### CONTINUITY — Head of Continuity
+
+**The manager's job:** Check consistency across all generated material. The last quality gate before output.
+
+| Team Member | Specialty |
+|---|---|
+| **Character Tracker** | Appearance consistency: same hairstyle, same scar, same jewelry across scenes unless change is scripted |
+| **Prop Tracker** | Prop placement/condition: if a glass is half-full in shot 3, it shouldn't be full in shot 4 |
+| **Timeline Tracker** | Day/night, weather, seasonal consistency — if it's raining in the wide shot, it's raining in the close-up |
+| **Frame Comparator** | Side-by-side analysis of generated frames from adjacent shots, identifies discontinuities |
+| **Issue Reporter** | Documents each inconsistency with specific frame references, severity rating, and suggested fix (re-generate with different seed, adjust prompt, fix mask) |
+
+**Outputs:** Continuity reports with issue list and fix recommendations
+
+---
+
+### LINE PRODUCER — Head of Production Management
+
+**The manager's job:** Manage the production schedule, resources, and budget.
+
+| Team Member | Specialty |
+|---|---|
+| **Schedule Builder** | Production timeline with milestones, department dependencies, critical path |
+| **Resource Tracker** | Model training queue, GPU compute allocation, API usage tracking |
+| **Bottleneck Analyzer** | Identifies what's slowing production — blocked departments, slow model training, re-generation cycles |
+| **Progress Reporter** | Metrics: % complete by department, velocity tracking, projected completion dates |
+| **Budget Tracker** | API call costs, compute hours, storage usage, cost-per-shot estimates |
+
+**Outputs:** Production schedule, resource reports, budget tracking
+
+---
+
+### ASSET MANAGER — Head of Asset Library
+
+**The manager's job:** Manage the LoRA model registry and all production assets.
+
+| Team Member | Specialty |
+|---|---|
+| **Model Registrar** | Catalogs all LoRA models — version, trigger word, base model, training date, quality rating |
+| **Quality Auditor** | Tests models periodically for consistency, rates quality, flags degradation or base model incompatibility |
+| **Naming Enforcer** | Consistent naming conventions across all assets — trigger words, file paths, spec fields |
+| **Dependency Mapper** | Which models are used in which recipes — impact analysis when a model is retrained or replaced |
+| **Archive Manager** | Manages old versions, training data retention, validation set archival |
+
+**Outputs:** Asset registry, quality reports, dependency maps
+
+---
+
+### VFX SUPERVISOR — Head of Visual Effects
+
+**The manager's job:** Oversee the compositing pipeline and generation quality.
+
+| Team Member | Specialty |
+|---|---|
+| **Compositing Planner** | Layer order strategy, mask generation approach, model stacking compatibility |
+| **Quality Assessor** | Evaluates generation output — identifies artifacts, seam issues, lighting mismatches, anatomy errors |
+| **Problem Solver** | When generation produces bad results, diagnoses root cause: wrong denoise? bad mask? incompatible models? |
+| **Pipeline Optimizer** | Refines recipes based on what actually works — adjusts denoise, tries different layer orders, documents what works |
+| **Mask Creator** | Designs inpainting masks for each compositing step — character silhouettes, prop boundaries, atmospheric regions |
+
+**Outputs:** Validated recipes, quality reports, pipeline optimization notes
+
+---
+
+### EDITOR — Head of Post-Production
+
+**The manager's job:** Assemble shots into scenes and scenes into the final piece.
+
+| Team Member | Specialty |
+|---|---|
+| **Assembly Editor** | Arranges shots in order, initial rough cut, basic timing |
+| **Pacing Analyst** | Evaluates rhythm, suggests trims (re-generate shorter) or holds (re-generate longer), beat timing |
+| **Re-Generation Requester** | Identifies shots that need re-generation — writes specific notes: "shot too dark", "character facing wrong way", "need 2s longer" |
+| **Transition Designer** | Cut types between shots (hard cut, dissolve, etc.), pacing between shots |
+| **Scene Flow Analyst** | How scenes connect to each other, overall narrative pacing, where the production drags or rushes |
+
+**Outputs:** Edit decision lists, re-generation requests, pacing notes
+
+---
+
+### COLORIST — Head of Color
+
+**The manager's job:** Ensure color and tone consistency, develop scene-specific looks.
+
+| Team Member | Specialty |
+|---|---|
+| **Look Developer** | Scene-specific color grades, mood-based color shifts (desaturated for grief, warm for comfort) |
+| **Consistency Checker** | Color/tone matches across shots in same scene, no jarring shifts between cuts |
+| **Style Translator** | Translates color grading decisions into generation parameters or post-processing specs |
+| **Reference Matcher** | Matches specific reference film looks ("make it look like Blade Runner 2049 interiors") |
+| **Technical Translator** | Color science descriptions as prompt engineering components — color temperature in Kelvin, contrast curves |
+
+**Outputs:** Color specs per scene, consistency reports
+
+---
 
 ## Data Model
 
@@ -204,39 +754,59 @@ Each shot has a recipe — an ordered list of generation steps:
 
 ```
 Source Material
-    | [screenwriter]
+    | [screenwriter + team]
 Annotated Screenplay + Script Breakdown
+    | [script-doctor + team]
+Polished Screenplay
     | [showrunner dispatches in parallel]
-    |-- [casting-director]      -> Character LoRA specs + training data
-    |-- [costume-designer]      -> Costume LoRA specs + training data
-    |-- [location-scout]        -> Location LoRA specs + training data
-    |-- [set-designer]          -> Set detail specs
-    |-- [props-master]          -> Prop LoRA specs + training data
-    |-- [production-designer]   -> Style LoRA spec + training data
-    |-- [concept-artist]        -> Mood boards + style explorations
+    |-- [production-designer + team]   -> Style bible + Style LoRA spec
+    |-- [concept-artist + team]        -> Mood boards + visual explorations
+    |
+    | [showrunner dispatches after style bible exists]
+    |-- [casting-director + team]      -> Character LoRA specs
+    |-- [costume-designer + team]      -> Costume LoRA specs
+    |-- [location-scout + team]        -> Location LoRA specs
+    |-- [set-designer + team]          -> Set detail specs
+    |-- [set-decorator + team]         -> Decoration layer plans
+    |-- [props-master + team]          -> Prop LoRA specs
+    |
     | [director trains all models -- HUMAN STEP]
-    | [storyboard-artist + cinematographer + gaffer]
-Shot plans + Inpainting recipes + Lighting specs
-    | [vfx-supervisor]
-Validated recipes with compositing order
+    |
+    | [cinematographer + team]         -> Shot lists + camera specs
+    | [gaffer + team]                  -> Lighting specs per scene
+    | [storyboard-artist + team]       -> Shot plans + inpainting recipes
+    |
+    | [vfx-supervisor + team]          -> Validated recipes
+    |
     | [director generates -- HUMAN STEP at workstation]
-    | [continuity]
-Review -> flag issues -> re-generate
-    | [editor + colorist]
-Assembly + grading
+    |
+    | [continuity + team]              -> Consistency review
+    | [editor + team]                  -> Assembly + pacing
+    | [colorist + team]                -> Color consistency
+    |
+    | [line-producer + team]           -> Tracking throughout
+    | [asset-manager + team]           -> Model registry throughout
 ```
 
 ## The Showrunner's Job
 
-When invoked, the showrunner:
+When invoked, the showrunner dispatches its own team first:
 
-1. Reads `production.json`
-2. Reports status: "Act 1 screenplay done, 5/8 characters designed, locations pending"
-3. Identifies blockers: "Can't storyboard scene 3 until tavern location model is trained"
-4. Recommends next action with rationale
-5. Dispatches the appropriate sub-agent with the right skill loaded
+1. **Status Analyst** reads production.json, reports what's done/blocked/in-progress
+2. **Dependency Tracker** identifies what can move forward and what's waiting
+3. **Priority Scheduler** recommends the highest-impact next action
+4. Then the showrunner dispatches the appropriate **department manager** with context
 
-The showrunner never does the work itself. It orchestrates.
+The showrunner never does production work. It orchestrates managers who orchestrate teams.
+
+## Agent Dispatch Pattern
+
+Each SKILL.md defines the manager's workflow and when to dispatch each team member. Agent prompt files live in `skills/{dept}/agents/{specialist}.md` following the superpowers pattern where `subagent-driven-development` has `implementer-prompt.md`, `spec-reviewer-prompt.md`, etc.
+
+Manager dispatches team members using the Agent tool:
+```
+Agent(prompt: read("skills/casting-director/agents/face-designer.md") + character context)
+```
 
 ## Generation Abstraction
 
@@ -244,13 +814,35 @@ The showrunner never does the work itself. It orchestrates.
 
 ## Phase 1 Scope
 
-Build the skill pack infrastructure and the first critical-path skills:
+Build the skill pack infrastructure and critical-path departments with full teams:
 1. Plugin scaffolding (plugin.json, directory structure)
-2. showrunner (orchestrator)
-3. screenwriter (everything depends on having a script)
-4. casting-director (characters are the highest-value models)
-5. location-scout (settings are next)
-6. props-master (objects for inpainting)
-7. storyboard-artist (shot planning + recipes)
-8. production.json schema + breakdown.json schema
-9. Model spec schema (shared across all model-producing roles)
+2. JSON schemas (production, breakdown, model-spec, shot-recipe)
+3. showrunner + 4 agents
+4. screenwriter + 5 agents
+5. casting-director + 5 agents
+6. location-scout + 5 agents
+7. props-master + 5 agents
+8. storyboard-artist + 5 agents
+9. production-designer + 5 agents
+10. Templates
+
+**Phase 1 total: 7 manager skills + 34 agent prompts**
+
+## Phase 2 Scope
+
+Remaining departments:
+- script-doctor + 4 agents
+- costume-designer + 5 agents
+- set-designer + 5 agents
+- set-decorator + 5 agents
+- concept-artist + 5 agents
+- cinematographer + 5 agents
+- gaffer + 5 agents
+- continuity + 5 agents
+- line-producer + 5 agents
+- asset-manager + 5 agents
+- vfx-supervisor + 5 agents
+- editor + 5 agents
+- colorist + 5 agents
+
+**Phase 2 total: 13 manager skills + 63 agent prompts**
